@@ -29,6 +29,9 @@ def build_faiss_index(embeddings):
     if embeddings.shape[1]==0:
         raise ValueError("Embedding Vectors cannot have zero dimension")
 
+    if not np.isfinite(embeddings).all():
+        raise ValueError("Embeddings contain invalid values")
+
     index=faiss.indexFlatL2(embeddings.shape[1])
     index.add(embeddings)
 
